@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+
+echo "Running Linter and Static Analysis..."
+
+# 1. จัด Format โค้ดด้วย Pint
+./vendor/bin/pint
+
+# 2. ตรวจหา Bug ด้วย Larastan
+./vendor/bin/phpstan analyse app tests
+
+# ถ้าไม่มี error ให้ commit ต่อได้
+echo "Code quality check passed!"
